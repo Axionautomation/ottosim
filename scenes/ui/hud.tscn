@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/ui/stat_bar.gd" id="2"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+layer = 10
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 120
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 4
+
+[node name="Row1" type="HBoxContainer" parent="Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="Panel/VBox/Row1"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.627, 0.682, 0.753, 1)
+
+[node name="DateLabel" type="Label" parent="Panel/VBox/Row1"]
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.961, 0.784, 0.259, 1)
+text = "Y1 M1"
+
+[node name="ActionsLabel" type="Label" parent="Panel/VBox/Row1"]
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.627, 0.682, 0.753, 1)
+text = "Actions: 4"
+
+[node name="Row2" type="GridContainer" parent="Panel/VBox"]
+columns = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 2
+
+[node name="FinanceBar" type="Control" parent="Panel/VBox/Row2"]
+script = ExtResource("2")
+custom_minimum_size = Vector2(130, 28)
+stat_name = "finances"
+label_text = "FIN"
+
+[node name="HealthBar" type="Control" parent="Panel/VBox/Row2"]
+script = ExtResource("2")
+custom_minimum_size = Vector2(130, 28)
+stat_name = "health"
+label_text = "HP"
+
+[node name="MentalBar" type="Control" parent="Panel/VBox/Row2"]
+script = ExtResource("2")
+custom_minimum_size = Vector2(130, 28)
+stat_name = "mental"
+label_text = "MNT"
+
+[node name="SocialBar" type="Control" parent="Panel/VBox/Row2"]
+script = ExtResource("2")
+custom_minimum_size = Vector2(130, 28)
+stat_name = "relationships"
+label_text = "SOC"
+
+[node name="ActionDots" type="HBoxContainer" parent="Panel/VBox"]

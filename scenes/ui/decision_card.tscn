@@ -1,0 +1,61 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/decision_card.gd" id="1"]
+
+[node name="DecisionCard" type="CanvasLayer"]
+script = ExtResource("1")
+layer = 20
+
+[node name="DarkOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0)
+mouse_filter = 0
+
+[node name="CardPanel" type="PanelContainer" parent="."]
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+anchor_top = 1.0
+offset_top = -520
+offset_bottom = -20
+offset_left = 16
+offset_right = -16
+
+[node name="Content" type="VBoxContainer" parent="CardPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 10
+
+[node name="DragHandle" type="ColorRect" parent="CardPanel/Content"]
+custom_minimum_size = Vector2(44, 5)
+size_flags_horizontal = 4
+color = Color(1, 1, 1, 0.2)
+
+[node name="TopRow" type="HBoxContainer" parent="CardPanel/Content"]
+theme_override_constants/separation = 8
+
+[node name="LocationPill" type="Label" parent="CardPanel/Content/TopRow"]
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.961, 0.784, 0.259, 1)
+
+[node name="ActionDots" type="HBoxContainer" parent="CardPanel/Content/TopRow"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="TitleLabel" type="Label" parent="CardPanel/Content"]
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 2
+
+[node name="BodyLabel" type="Label" parent="CardPanel/Content"]
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.627, 0.682, 0.753, 1)
+autowrap_mode = 2
+
+[node name="ChoiceContainer" type="VBoxContainer" parent="CardPanel/Content"]
+theme_override_constants/separation = 8
+size_flags_vertical = 3
